@@ -1,0 +1,439 @@
+<p><!doctype html></p>
+
+<p> </p>
+
+<p><html lang="en"></p>
+
+<p><head></p>
+
+<p>  <meta charset="utf-8" /></p>
+
+<p>  <meta name="viewport" content="width=device-width,initial-scale=1" /></p>
+
+<p>  <title>You're Invited — Birthday Party!</title></p>
+
+<p>  <style></p>
+
+<p>    /* Reset */</p>
+
+<p>    *{box-sizing:border-box;margin:0;padding:0}</p>
+
+<p>    html,body{height:100%}</p>
+
+<p>    body{font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#0b1220}/* Page layout */</p>
+
+<p>.stage{width:100%;max-width:980px;padding:24px}</p>
+
+<p>.card-wrap{perspective:1200px}</p>
+
+<p> </p>
+
+<p>/* Floating animated button */</p>
+
+<p>.open-link{display:inline-block;padding:14px 22px;border-radius:999px;background:linear-gradient(90deg,#ff7aa2,#7aa2ff);color:white;font-weight:600;cursor:pointer;box-shadow:0 8px 30px rgba(0,0,0,.35);transform:translateZ(0);transition:transform .18s ease}</p>
+
+<p>.open-link:active{transform:translateY(2px)}</p>
+
+<p> </p>
+
+<p>header{display:flex;align-items:center;gap:16px;margin-bottom:18px}</p>
+
+<p>header h1{font-size:20px;color:#f8fafc}</p>
+
+<p>header p{color:rgba(248,250,252,.75)}</p>
+
+<p> </p>
+
+<p>/* The invitation card */</p>
+
+<p>.card{width:100%;max-width:780px;margin:16px auto;border-radius:20px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));backdrop-filter:blur(6px);box-shadow:0 10px 40px rgba(2,6,23,.6);position:relative;overflow:hidden}</p>
+
+<p>.confetti{position:absolute;inset:0;pointer-events:none}</p>
+
+<p> </p>
+
+<p>.title{font-size:36px;font-weight:800;letter-spacing:-1px;color:#fff;margin-bottom:6px}</p>
+
+<p>.subtitle{color:rgba(255,255,255,.85);font-size:16px;margin-bottom:18px}</p>
+
+<p> </p>
+
+<p>.details{display:flex;gap:12px;flex-wrap:wrap}</p>
+
+<p>.detail{flex:1;min-width:190px;background:rgba(255,255,255,.03);padding:12px;border-radius:12px}</p>
+
+<p>.detail h4{margin-bottom:6px;font-size:13px;color:#e6f0ff}</p>
+
+<p>.detail p{color:rgba(230,240,255,.9);font-weight:600}</p>
+
+<p> </p>
+
+<p>/* Modal */</p>
+
+<p>.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,rgba(2,6,23,.6),rgba(2,6,23,.85));opacity:0;pointer-events:none;transition:opacity .28s ease}</p>
+
+<p>.modal.show{opacity:1;pointer-events:auto}</p>
+
+<p>.modal-card{width:92%;max-width:720px;border-radius:16px;padding:22px;background:linear-gradient(180deg,#fff,#f7fbff);box-shadow:0 30px 80px rgba(2,6,23,.6);transform:translateY(30px);transition:transform .28s ease}</p>
+
+<p>.modal.show .modal-card{transform:translateY(0)}</p>
+
+<p> </p>
+
+<p>.close-btn{position:absolute;top:18px;right:18px;background:transparent;border:none;font-size:18px;cursor:pointer}</p>
+
+<p> </p>
+
+<p>/* Animated cake */</p>
+
+<p>.cake{width:120px;height:120px;margin:12px auto 6px;position:relative}</p>
+
+<p>.cake .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:10px}</p>
+
+<p>.cake .l1{bottom:0;width:100px;height:36px;background:linear-gradient(90deg,#ffdbb5,#ffd6e0)}</p>
+
+<p>.cake .l2{bottom:28px;width:78px;height:30px;background:linear-gradient(90deg,#ffd1f0,#d6e8ff)}</p>
+
+<p>.cake .candle{bottom:66px;width:6px;height:22px;background:#ffe18a;border-radius:3px;left:50%;transform:translateX(-50%)}</p>
+
+<p>.flame{position:absolute;left:50%;transform:translateX(-50%);bottom:86px;width:12px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(180deg,#ffd86b,#ff7a7a);animation:flicker 900ms infinite}</p>
+
+<p>@keyframes flicker{0%{transform:translate(-50%,0) scaleY(1)}50%{transform:translate(-50%,-3px) scaleY(.92)}100%{transform:translate(-50%,0) scaleY(1)}}</p>
+
+<p> </p>
+
+<p>/* RSVP button */</p>
+
+<p>.rsvp{display:inline-block;padding:10px 16px;border-radius:12px;background:linear-gradient(90deg,#7a9bff,#9bffde);font-weight:700;cursor:pointer}</p>
+
+<p> </p>
+
+<p>/* Small screens */</p>
+
+<p>@media (max-width:520px){.title{font-size:28px}.details{flex-direction:column}}</p>
+
+<p> </p>
+
+<p>  </style></p>
+
+<p></head></p>
+
+<p><body></p>
+
+<p>  <div class="stage"></p>
+
+<p>    <header></p>
+
+<p>      <div></p>
+
+<p>        <h1>Birthday Invitation — Click the link below to open the card</h1></p>
+
+<p>        <p>Animated, mobile-friendly invite. Customize the name/date/location inside the file.</p></p>
+
+<p>      </div></p>
+
+<p>      <div style="margin-left:auto"></p>
+
+<p>        <button id="openBtn" class="open-link">Open Invitation</button></p>
+
+<p>      </div></p>
+
+<p>    </header><div class="card-wrap"></p>
+
+<p>  <div class="card" aria-hidden="true"></p>
+
+<p>    <div style="display:flex;align-items:center;gap:18px"></p>
+
+<p>      <div style="width:110px;"></p>
+
+<p>        <div class="cake" aria-hidden></p>
+
+<p>          <div class="l1 layer"></div></p>
+
+<p>          <div class="l2 layer"></div></p>
+
+<p>          <div class="candle layer"></div></p>
+
+<p>          <div class="flame" aria-hidden></div></p>
+
+<p>        </div></p>
+
+<p>      </div></p>
+
+<p>      <div></p>
+
+<p>        <div class="title">You're Invited!</div></p>
+
+<p>        <div class="subtitle">Celebrating <strong id="guestName">[NAME]</strong>'s Birthday — fun, food & music</div></p>
+
+<p>        <div style="margin-top:10px"><span class="rsvp" onclick="openModal()">Open Invitation</span></div></p>
+
+<p>      </div></p>
+
+<p>    </div></p>
+
+<p> </p>
+
+<p>    <div style="margin-top:20px"></p>
+
+<p>      <div class="details"></p>
+
+<p>        <div class="detail"></p>
+
+<p>          <h4>Date & Time</h4></p>
+
+<p>          <p id="dateTime">[DATE], [TIME]</p></p>
+
+<p>        </div></p>
+
+<p>        <div class="detail"></p>
+
+<p>          <h4>Location</h4></p>
+
+<p>          <p id="location">[LOCATION]</p></p>
+
+<p>        </div></p>
+
+<p>        <div class="detail"></p>
+
+<p>          <h4>Dress Code</h4></p>
+
+<p>          <p id="dress">Casual / Party</p></p>
+
+<p>        </div></p>
+
+<p>      </div></p>
+
+<p>    </div></p>
+
+<p>  <canvas class="confetti" id="confetti"></canvas></p>
+
+<p>  </div></p>
+
+<p></div></p>
+
+<p> </p>
+
+<p>  </div> <!-- Modal invitation (this is the shareable 'card') --> <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true"></p>
+
+<p>    <div class="modal-card"></p>
+
+<p>      <button class="close-btn" onclick="closeModal()" aria-label="Close">✕</button></p>
+
+<p>      <div style="text-align:center;padding:8px 6px"></p>
+
+<p>        <div class="title" style="color:#0b1220">Join the Party — <span id="guestNameModal">[NAME]</span></div></p>
+
+<p>        <div class="subtitle" style="color:rgba(11,18,32,.8);margin-bottom:12px">You're invited! Bring your smiles and party mood 🎉</div><div style="background:linear-gradient(180deg,#ffffff,#f2fbff);padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(12,20,40,.06);margin:12px auto;max-width:560px;text-align:left"></p>
+
+<p>      <div style="display:flex;align-items:center;gap:12px"></p>
+
+<p>        <div style="flex:0 0 120px;text-align:center"></p>
+
+<p>          <div class="cake" style="transform:scale(.9);margin:0 auto 6px;"></p>
+
+<p>            <div class="l1 layer"></div></p>
+
+<p>            <div class="l2 layer"></div></p>
+
+<p>            <div class="candle layer"></div></p>
+
+<p>            <div class="flame"></div></p>
+
+<p>          </div></p>
+
+<p>        </div></p>
+
+<p>        <div style="flex:1"></p>
+
+<p>          <h4 style="margin-bottom:6px">Details</h4></p>
+
+<p>          <p style="margin-bottom:6px"><strong>Date:</strong> <span id="modalDate">[DATE]</span></p></p>
+
+<p>          <p style="margin-bottom:6px"><strong>Time:</strong> <span id="modalTime">[TIME]</span></p></p>
+
+<p>          <p style="margin-bottom:6px"><strong>Place:</strong> <span id="modalPlace">[LOCATION]</span></p></p>
+
+<p>        </div></p>
+
+<p>      </div></p>
+
+<p> </p>
+
+<p>      <div style="margin-top:10px;display:flex;gap:10px;justify-content:flex-end"></p>
+
+<p>        <a id="mapLink" href="#" target="_blank" rel="noopener" class="open-link">Open Map</a></p>
+
+<p>        <a id="rsvpLink" href="#" class="rsvp">RSVP</a></p>
+
+<p>      </div></p>
+
+<p>    </div></p>
+
+<p> </p>
+
+<p>    <p style="color:rgba(11,18,32,.6);margin-top:12px">Can’t wait to celebrate with you!</p></p>
+
+<p>  </div></p>
+
+<p></div></p>
+
+<p> </p>
+
+<p>  </div> <script></p>
+
+<p>    /* ---------- Customizable fields ----------</p>
+
+<p>       Change the values below to customize your card. */</p>
+
+<p>    const INVITE = {</p>
+
+<p>      name: 'Vikas',</p>
+
+<p>      date: 'December 25, 2025',</p>
+
+<p>      time: '6:00 PM',</p>
+
+<p>      location: 'Wonderland Banquet Hall, Sector 12',</p>
+
+<p>      rsvp: 'mailto:youremail@example.com?subject=RSVP%20for%20Vikas%20Birthday',</p>
+
+<p>      map: 'https://www.google.com/maps'</p>
+
+<p>    }</p>
+
+<p>    /* -----------------------------------------*/</p>
+
+<p> </p>
+
+<p>    // populate fields</p>
+
+<p>    document.getElementById('guestName').textContent = INVITE.name</p>
+
+<p>    document.getElementById('guestNameModal').textContent = INVITE.name</p>
+
+<p>    document.getElementById('dateTime').textContent = INVITE.date + ' · ' + INVITE.time</p>
+
+<p>    document.getElementById('location').textContent = INVITE.location</p>
+
+<p>    document.getElementById('modalDate').textContent = INVITE.date</p>
+
+<p>    document.getElementById('modalTime').textContent = INVITE.time</p>
+
+<p>    document.getElementById('modalPlace').textContent = INVITE.location</p>
+
+<p>    document.getElementById('rsvpLink').href = INVITE.rsvp</p>
+
+<p>    document.getElementById('mapLink').href = INVITE.map</p>
+
+<p> </p>
+
+<p>    // modal controls</p>
+
+<p>    const modal = document.getElementById('modal')</p>
+
+<p>    const openBtn = document.getElementById('openBtn')</p>
+
+<p>    openBtn.addEventListener('click', openModal)</p>
+
+<p>    function openModal(){</p>
+
+<p>      modal.classList.add('show')</p>
+
+<p>      modal.setAttribute('aria-hidden','false')</p>
+
+<p>      runConfetti()</p>
+
+<p>    }</p>
+
+<p>    function closeModal(){</p>
+
+<p>      modal.classList.remove('show')</p>
+
+<p>      modal.setAttribute('aria-hidden','true')</p>
+
+<p>    }</p>
+
+<p> </p>
+
+<p>    // small confetti effect using canvas</p>
+
+<p>    function runConfetti(){</p>
+
+<p>      const c = document.getElementById('confetti')</p>
+
+<p>      c.width = c.clientWidth</p>
+
+<p>      c.height = c.clientHeight</p>
+
+<p>      const ctx = c.getContext('2d')</p>
+
+<p>      const pieces = []</p>
+
+<p>      for(let i=0;i<60;i++){</p>
+
+<p>        pieces.push({x:Math.random()*c.width,y:Math.random()*c.height - c.height,vy:1+Math.random()*3, size:4+Math.random()*8, color:['#ff7aa2','#7aa2ff','#ffd86b','#9bffde'][Math.floor(Math.random()*4)],rot:Math.random()*360,vr:Math.random()*6-3})</p>
+
+<p>      }</p>
+
+<p>      let raf</p>
+
+<p>      function frame(){</p>
+
+<p>        ctx.clearRect(0,0,c.width,c.height)</p>
+
+<p>        for(const p of pieces){</p>
+
+<p>          p.y += p.vy</p>
+
+<p>          p.rot += p.vr</p>
+
+<p>          ctx.save()</p>
+
+<p>          ctx.translate(p.x,p.y)</p>
+
+<p>          ctx.rotate(p.rot*Math.PI/180)</p>
+
+<p>          ctx.fillStyle = p.color</p>
+
+<p>          ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6)</p>
+
+<p>          ctx.restore()</p>
+
+<p>          if(p.y>c.height+20){p.y = -10; p.x = Math.random()*c.width}</p>
+
+<p>        }</p>
+
+<p>        raf = requestAnimationFrame(frame)</p>
+
+<p>      }</p>
+
+<p>      cancelAnimationFrame(raf)</p>
+
+<p>      frame()</p>
+
+<p>      // stop after 6s</p>
+
+<p>      setTimeout(()=>cancelAnimationFrame(raf),6000)</p>
+
+<p>    }</p>
+
+<p> </p>
+
+<p>    // allow quick keyboard close</p>
+
+<p>    window.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal() })</p>
+
+<p> </p>
+
+<p>    // make the invite openable via URL parameter ?open=true</p>
+
+<p>    if(new URLSearchParams(window.location.search).get('open')==='true'){</p>
+
+<p>      setTimeout(openModal,450)</p>
+
+<p>    }</p>
+
+<p>  </script></body></p>
+
+<p></html></p>
